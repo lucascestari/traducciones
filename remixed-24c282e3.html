@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radici — Ciudadanía italiana & traducciones para argentinos en USA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #2d5a3d;
+    --verde-claro: #3d7a52;
+    --crema: #f5f0e8;
+    --crema-oscura: #ede5d5;
+    --marron: #6b4c35;
+    --rojo-italia: #c8372d;
+    --texto: #1a1a1a;
+    --texto-suave: #5a5a5a;
+    --blanco: #fdfaf5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--blanco);
+    color: var(--texto);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(253, 250, 245, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(45,90,61,0.1);
+    transition: all 0.3s;
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--verde);
+    letter-spacing: 0.05em;
+  }
+
+  .logo span {
+    color: var(--rojo-italia);
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  nav ul a {
+    text-decoration: none;
+    color: var(--texto-suave);
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--verde); }
+
+  .nav-cta {
+    background: var(--verde) !important;
+    color: var(--crema) !important;
+    padding: 0.6rem 1.4rem !important;
+    border-radius: 2px !important;
+    font-weight: 500 !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--verde-claro) !important;
+    color: var(--blanco) !important;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--verde);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 5rem 5rem 5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    top: 0; right: -60px;
+    width: 120px; height: 100%;
+    background: var(--verde);
+    clip-path: polygon(0 0, 50% 0, 100% 100%, 0% 100%);
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.6);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 300;
+    color: var(--crema);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: #a8d5b5;
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: rgba(245,240,232,0.8);
+    line-height: 1.7;
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-badges {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+
+  .badge {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--crema);
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: var(--crema);
+    color: var(--verde);
+    padding: 1rem 2rem;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    border-radius: 2px;
+    transition: all 0.25s;
+    width: fit-content;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .hero-cta:hover {
+    background: var(--verde-claro);
+    color: var(--crema);
+    transform: translateY(-2px);
+  }
+
+  .hero-cta svg { transition: transform 0.2s; }
+  .hero-cta:hover svg { transform: translateX(4px); }
+
+  .hero-right {
+    background: var(--crema);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 70% 30%, rgba(45,90,61,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 30% 70%, rgba(200,55,45,0.05) 0%, transparent 60%);
+  }
+
+  .bandiera {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    gap: 0;
+    width: 280px;
+    height: 180px;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    opacity: 0;
+    animation: fadeIn 1.2s 1s forwards;
+  }
+
+  .banda { flex: 1; }
+  .banda-verde { background: #009246; }
+  .banda-bianca { background: #ffffff; }
+  .banda-rossa { background: #ce2b37; }
+
+  .hero-deco-text {
+    position: absolute;
+    bottom: 3rem;
+    right: 3rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 7rem;
+    font-weight: 300;
+    color: rgba(45,90,61,0.06);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    user-select: none;
+  }
+
+  .hero-map-hint {
+    position: absolute;
+    top: 2rem; right: 2rem;
+    background: white;
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    font-size: 0.8rem;
+    color: var(--texto-suave);
+    opacity: 0;
+    animation: fadeIn 1s 1.3s forwards;
+  }
+
+  .hero-map-hint strong { color: var(--verde); display: block; font-size: 0.9rem; margin-bottom: 0.2rem; }
+
+  /* ── SECCIÓN GENÉRICA ── */
+  section { padding: 7rem 5rem; }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--verde);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--texto);
+    max-width: 700px;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--verde); }
+
+  .section-body {
+    font-size: 1rem;
+    color: var(--texto-suave);
+    line-height: 1.75;
+    max-width: 580px;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    background: var(--crema);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+    height: 420px;
+  }
+
+  .about-card {
+    position: absolute;
+    background: white;
+    border-radius: 4px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  }
+
+  .about-card-main {
+    width: 75%;
+    top: 0; left: 0;
+    border-left: 3px solid var(--verde);
+  }
+
+  .about-card-stat {
+    width: 55%;
+    bottom: 0; right: 0;
+    background: var(--verde);
+    color: var(--crema);
+  }
+
+  .about-card-main h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+    color: var(--verde);
+  }
+
+  .about-card-main p {
+    font-size: 0.9rem;
+    color: var(--texto-suave);
+    line-height: 1.6;
+  }
+
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+    color: var(--crema);
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.75);
+    line-height: 1.4;
+  }
+
+  /* ── SERVICIOS ── */
+  .servicios {
+    background: var(--blanco);
+  }
+
+  .servicios-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+
+  .servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .servicio-card {
+    background: var(--crema);
+    border-radius: 4px;
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-bottom: 3px solid transparent;
+  }
+
+  .servicio-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(45,90,61,0.12);
+    border-bottom-color: var(--verde);
+  }
+
+  .servicio-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    border-radius: 0 4px 0 80px;
+    background: rgba(45,90,61,0.06);
+    transition: all 0.3s;
+  }
+
+  .servicio-card:hover::before {
+    background: rgba(45,90,61,0.1);
+    width: 120px; height: 120px;
+  }
+
+  .servicio-icon {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .servicio-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--verde);
+    margin-bottom: 0.8rem;
+  }
+
+  .servicio-card p {
+    font-size: 0.87rem;
+    color: var(--texto-suave);
+    line-height: 1.65;
+  }
+
+  .servicio-items {
+    margin-top: 1.2rem;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .servicio-items li {
+    font-size: 0.82rem;
+    color: var(--verde);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .servicio-items li::before {
+    content: '→';
+    font-size: 0.75rem;
+    opacity: 0.6;
+  }
+
+  /* ── PROCESO ── */
+  .proceso {
+    background: var(--verde);
+    color: var(--crema);
+  }
+
+  .proceso .section-label { color: rgba(245,240,232,0.5); }
+  .proceso .section-title { color: var(--crema); max-width: 900px; }
+
+  .proceso-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    position: relative;
+  }
+
+  .proceso-steps::before {
+    content: '';
+    position: absolute;
+    top: 2rem; left: 2rem; right: 2rem;
+    height: 1px;
+    background: rgba(245,240,232,0.2);
+  }
+
+  .step {
+    padding: 0 2rem;
+    padding-top: 1rem;
+  }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: rgba(245,240,232,0.15);
+    line-height: 1;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .step-num::after {
+    content: '';
+    position: absolute;
+    top: 1.6rem; left: -2rem;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--crema);
+    border: 2px solid var(--verde);
+    outline: 1px solid rgba(245,240,232,0.3);
+  }
+
+  .step h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    margin-bottom: 0.6rem;
+    color: var(--crema);
+  }
+
+  .step p {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.65);
+    line-height: 1.65;
+  }
+
+  /* ── TESTIMONIOS ── */
+  .testimonios {
+    background: var(--crema-oscura);
+  }
+
+  .testimonios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .testimonio {
+    background: var(--blanco);
+    border-radius: 4px;
+    padding: 2.5rem;
+    position: relative;
+  }
+
+  .testimonio::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    color: var(--verde);
+    opacity: 0.15;
+    position: absolute;
+    top: 1rem; left: 1.5rem;
+    line-height: 1;
+  }
+
+  .testimonio p {
+    font-size: 0.92rem;
+    color: var(--texto-suave);
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+    padding-top: 1rem;
+  }
+
+  .testimonio-autor strong {
+    display: block;
+    font-weight: 500;
+    color: var(--texto);
+    font-size: 0.9rem;
+  }
+
+  .testimonio-autor span {
+    font-size: 0.8rem;
+    color: var(--verde);
+  }
+
+  /* ── CONTACTO ── */
+  .contacto {
+    background: var(--blanco);
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .contacto-info {
+    padding-top: 1rem;
+  }
+
+  .contacto-canales {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-top: 2.5rem;
+  }
+
+  .canal {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--crema);
+    border-radius: 4px;
+    text-decoration: none;
+    color: var(--texto);
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+  }
+
+  .canal:hover {
+    border-left-color: var(--verde);
+    transform: translateX(4px);
+  }
+
+  .canal-icon {
+    width: 40px; height: 40px;
+    background: var(--verde);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .canal-label { font-size: 0.78rem; color: var(--texto-suave); }
+  .canal-valor { font-weight: 500; font-size: 0.95rem; }
+
+  .form-wrap {
+    background: var(--crema);
+    border-radius: 4px;
+    padding: 3rem;
+  }
+
+  .form-wrap h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--verde);
+    margin-bottom: 2rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .form-group label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 0.85rem 1rem;
+    border: 1.5px solid rgba(45,90,61,0.15);
+    border-radius: 3px;
+    background: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--texto);
+    transition: border-color 0.2s;
+    outline: none;
+    resize: vertical;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--verde);
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .btn-submit {
+    width: 100%;
+    background: var(--verde);
+    color: var(--crema);
+    border: none;
+    padding: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: background 0.2s, transform 0.2s;
+    letter-spacing: 0.04em;
+  }
+
+  .btn-submit:hover {
+    background: var(--verde-claro);
+    transform: translateY(-1px);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--texto);
+    color: rgba(245,240,232,0.6);
+    padding: 3rem 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--crema);
+  }
+
+  footer p { font-size: 0.82rem; }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    text-decoration: none;
+    color: rgba(245,240,232,0.5);
+    font-size: 0.82rem;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--crema); }
+
+  /* ── ANIMACIONES ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── WHATSAPP FLOAT ── */
+  .wa-float {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    z-index: 200;
+    background: #25d366;
+    color: white;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: pulse 3s infinite;
+  }
+
+  .wa-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 28px rgba(37,211,102,0.5);
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 4px 30px rgba(37,211,102,0.7); }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    section { padding: 4rem 1.5rem; }
+
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 7rem 2rem 4rem; }
+    .hero-left::after { display: none; }
+    .hero-right { height: 280px; }
+
+    .about { grid-template-columns: 1fr; gap: 3rem; }
+    .about-visual { height: 280px; }
+
+    .servicios-grid { grid-template-columns: 1fr 1fr; }
+    .proceso-steps { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .proceso-steps::before { display: none; }
+    .step { padding: 0; }
+
+    .testimonios-grid { grid-template-columns: 1fr; }
+    .contacto { grid-template-columns: 1fr; gap: 3rem; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+    .footer-links { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Radici<span>.</span></div>
+  <ul>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#proceso">Cómo funciona</a></li>
+    <li><a href="#testimonios">Testimonios</a></li>
+    <li><a href="#contacto" class="nav-cta">Consulta gratuita</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Argentinos en USA · Ciudadanía Italiana · Traducciones</p>
+    <h1 class="hero-title">Tus <em>raíces</em><br>italianas,<br>un futuro nuevo.</h1>
+    <p class="hero-subtitle">
+      Acompañamos a argentinos en Estados Unidos a recuperar su ciudadanía italiana y gestionar toda la documentación necesaria — con el trato cercano de alguien que entiende de dónde venís.
+    </p>
+    <div class="hero-badges">
+      <span class="badge">Jure Sanguinis</span>
+      <span class="badge">Traducciones certificadas</span>
+      <span class="badge">Apostillas</span>
+      <span class="badge">100% remoto</span>
+    </div>
+    <a href="#contacto" class="hero-cta">
+      Consulta gratuita
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <div class="hero-right">
+    <div class="bandiera">
+      <div class="banda banda-verde"></div>
+      <div class="banda banda-bianca"></div>
+      <div class="banda banda-rossa"></div>
+    </div>
+    <div class="hero-deco-text">Italia</div>
+    <div class="hero-map-hint">
+      <strong>🇺🇸 → 🇮🇹</strong>
+      Desde cualquier estado de USA
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="nosotros">
+  <div class="about-visual reveal">
+    <div class="about-card about-card-main">
+      <h3>Somos argentinos como vos</h3>
+      <p>Sabemos lo que significa crecer escuchando apellidos italianos y querer honrar esa herencia. Combinamos ese entendimiento cultural con el rigor documental que el proceso exige.</p>
+    </div>
+    <div class="about-card about-card-stat">
+      <div class="stat-number">+200</div>
+      <div class="stat-label">familias acompañadas<br>en su trámite de ciudadanía</div>
+    </div>
+  </div>
+
+  <div class="about-text reveal">
+    <p class="section-label">Quiénes somos</p>
+    <h2 class="section-title">El puente entre Argentina, Italia <em>y tu nueva vida</em> en USA</h2>
+    <p class="section-body">
+      Nacimos de una necesidad real: la comunidad italo-argentina en Estados Unidos necesita a alguien que maneje los tres idiomas — español, italiano e inglés — y entienda los sistemas burocráticos de los tres países.<br><br>
+      No somos un estudio jurídico frío. Somos una familia que trabaja con familias.
+    </p>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="servicios" id="servicios">
+  <div class="servicios-header">
+    <div>
+      <p class="section-label">Lo que hacemos</p>
+      <h2 class="section-title">Servicios <em>completos</em> para tu proceso</h2>
+    </div>
+  </div>
+  <div class="servicios-grid">
+    <div class="servicio-card reveal">
+      <span class="servicio-icon">🏛️</span>
+      <h3>Ciudadanía Italiana</h3>
+      <p>Recuperá tu ciudadanía por derecho de sangre con acompañamiento de principio a fin.</p>
+      <ul class="servicio-items">
+        <li>Árbol genealógico</li>
+        <li>Gestión de actas en Italia</li>
+        <li>Trámite ante el consulado</li>
+        <li>Vía judicial (1948)</li>
+      </ul>
+    </div>
+    <div class="servicio-card reveal">
+      <span class="servicio-icon">📄</span>
+      <h3>Traducciones</h3>
+      <p>Traducciones juradas y certificadas de documentos para uso en USA, Italia y Argentina.</p>
+      <ul class="servicio-items">
+        <li>Actas de nacimiento</li>
+        <li>Documentos legales</li>
+        <li>Registros académicos</li>
+        <li>Contratos e inmigración</li>
+      </ul>
+    </div>
+    <div class="servicio-card reveal">
+      <span class="servicio-icon">🔏</span>
+      <h3>Apostillas & Legalización</h3>
+      <p>Autenticación de documentos argentinos e italianos para que tengan validez oficial en USA.</p>
+      <ul class="servicio-items">
+        <li>Apostilla de La Haya</li>
+        <li>Legalización consular</li>
+        <li>Certificados de autenticidad</li>
+        <li>Documentos argentinos</li>
+      </ul>
+    </div>
+    <div class="servicio-card reveal">
+      <span class="servicio-icon">💬</span>
+      <h3>Asesoramiento Integral</h3>
+      <p>No sabés por dónde empezar. Te contamos todo lo que necesitás saber antes de dar el primer paso.</p>
+      <ul class="servicio-items">
+        <li>Consulta de elegibilidad</li>
+        <li>Plan de acción personalizado</li>
+        <li>Estimación de tiempos y costos</li>
+        <li>Seguimiento continuo</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="proceso" id="proceso">
+  <p class="section-label">Cómo funciona</p>
+  <h2 class="section-title">Simple, claro y <em>sin sorpresas</em></h2>
+  <div class="proceso-steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <h4>Consulta gratuita</h4>
+      <p>Nos contás tu situación. Evaluamos si tenés derecho a la ciudadanía y qué documentos necesitás.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <h4>Relevamiento documental</h4>
+      <p>Te decimos exactamente qué buscar. Nosotros gestionamos lo que haya que pedir en Italia o Argentina.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <h4>Preparación y traducción</h4>
+      <p>Traducimos, certificamos y apostillamos todo para que esté listo para el consulado o el juzgado.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">04</div>
+      <h4>Presentación y seguimiento</h4>
+      <p>Te acompañamos en la presentación y te mantenemos informado hasta el resultado final.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testimonios" id="testimonios">
+  <p class="section-label reveal">Lo que dicen nuestros clientes</p>
+  <h2 class="section-title reveal">Familias que ya <em>encontraron sus raíces</em></h2>
+  <div class="testimonios-grid">
+    <div class="testimonio reveal">
+      <p>Yo no sabía ni por dónde empezar. Mi bisabuelo llegó a Argentina en 1920 y pensé que era imposible. En ocho meses tenía el pasaporte italiano en la mano.</p>
+      <div class="testimonio-autor">
+        <strong>Marcelo Ferretti</strong>
+        <span>Nueva York, NY</span>
+      </div>
+    </div>
+    <div class="testimonio reveal">
+      <p>Lo mejor fue que hablábamos en español, sin vueltas. Entendían exactamente lo que necesitaba sin que yo tuviese que explicar cómo funciona el Registro Civil argentino.</p>
+      <div class="testimonio-autor">
+        <strong>Valentina De Luca</strong>
+        <span>Miami, FL</span>
+      </div>
+    </div>
+    <div class="testimonio reveal">
+      <p>Contraté traducciones para mi visa y para documentos de mi empresa. Rápido, prolijo, y sin errores. Los recomiendo sin dudarlo a toda la comunidad argentina acá en Texas.</p>
+      <div class="testimonio-autor">
+        <strong>Hernán Bianchi</strong>
+        <span>Houston, TX</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="contacto-info">
+    <p class="section-label">Hablemos</p>
+    <h2 class="section-title">Tu consulta <em>no cuesta nada</em></h2>
+    <p class="section-body">
+      El primer paso es el más difícil — y también el más fácil con Radici. Escribinos y te respondemos en menos de 24 horas, en español, sin compromisos.
+    </p>
+    <div class="contacto-canales">
+      <a href="https://wa.me/1XXXXXXXXXX" class="canal">
+        <div class="canal-icon">💬</div>
+        <div>
+          <div class="canal-label">WhatsApp (más rápido)</div>
+          <div class="canal-valor">+1 (XXX) XXX-XXXX</div>
+        </div>
+      </a>
+      <a href="mailto:hola@radici.us" class="canal">
+        <div class="canal-icon">✉️</div>
+        <div>
+          <div class="canal-label">Email</div>
+          <div class="canal-valor">hola@radici.us</div>
+        </div>
+      </a>
+      <a href="#" class="canal">
+        <div class="canal-icon">📸</div>
+        <div>
+          <div class="canal-label">Instagram</div>
+          <div class="canal-valor">@radici.us</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="form-wrap reveal">
+    <h3>Contanos tu situación</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nombre</label>
+        <input type="text" placeholder="Tu nombre">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="tu@email.com">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>¿En qué estado de USA vivís?</label>
+      <input type="text" placeholder="ej. California, Florida...">
+    </div>
+    <div class="form-group">
+      <label>¿Qué necesitás?</label>
+      <select>
+        <option value="">Seleccioná un servicio</option>
+        <option>Ciudadanía italiana (Jure Sanguinis)</option>
+        <option>Traducciones de documentos</option>
+        <option>Apostillas y legalización</option>
+        <option>No sé, quiero asesorarme</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Contanos más (opcional)</label>
+      <textarea rows="4" placeholder="¿Tenés apellido italiano? ¿Sabés de qué región vino tu familia? Cualquier detalle ayuda..."></textarea>
+    </div>
+    <button class="btn-submit">Enviar consulta gratuita →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Radici<span style="color:var(--rojo-italia)">.</span></div>
+  <p>© 2025 Radici. Todos los derechos reservados.</p>
+  <ul class="footer-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</footer>
+
+<!-- WhatsApp flotante -->
+<a href="https://wa.me/1XXXXXXXXXX" class="wa-float" title="Escribinos por WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.boxShadow = 
+      window.scrollY > 50 ? '0 2px 20px rgba(0,0,0,0.08)' : 'none';
+  });
+
+  // Form submit mock
+  document.querySelector('.btn-submit').addEventListener('click', function() {
+    this.textContent = '✓ ¡Mensaje enviado! Te contactamos pronto.';
+    this.style.background = '#3d7a52';
+    this.disabled = true;
+  });
+</script>
+
+</body>
+</html>
